@@ -117,13 +117,17 @@ function continuePreview(retrieveFile, queryParams) {
                         title = mdFields[field].value;
                     }
                     if (mdFields[field].typeName === "author") {
-                        var authorFields = mdFields[field].value;
-                        for (var author in authorFields) {
-                            if (authors.length > 0) {
-                                authors = authors + "; ";
+                        if (mdFields[field].typeClass === "primitive") {
+                            authors = mdFields[field].value;
+                        } else {
+                            var authorFields = mdFields[field].value;
+                            for (var author in authorFields) {
+                                if (authors.length > 0) {
+                                    authors = authors + "; ";
+                                }
+                                authors = authors
+                                    + authorFields[author].authorName.value;
                             }
-                            authors = authors
-                                + authorFields[author].authorName.value;
                         }
                     }
                 }
